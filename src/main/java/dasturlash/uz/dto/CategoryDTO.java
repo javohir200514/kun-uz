@@ -12,4 +12,6 @@ public class CategoryDTO {
     String nameRu;
     String nameEn;
     String categoryKey;
+    String name;
+    Boolean visible;
 }

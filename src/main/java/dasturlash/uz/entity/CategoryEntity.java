@@ -20,6 +20,10 @@ public class CategoryEntity {
     String nameRu;
     @Column(name = "nameEn")
     String nameEn;
-    @Column(name = "caegory_key",unique = true)
+    @Column(name = "category_key",unique = true)
     String categoryKey;
+    @Column(name = "name")
+    String name;
+    @Column(name = "visible")
+    Boolean visible=true;
 }

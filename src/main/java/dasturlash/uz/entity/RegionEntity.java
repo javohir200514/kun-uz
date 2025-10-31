@@ -38,4 +38,6 @@ public class RegionEntity {
     @Column(name = "created_date")
     @CreationTimestamp
     private LocalDateTime createdDate;
+    @Column(name = "name")
+    private String name;
 }

@@ -3,7 +3,9 @@ package dasturlash.uz.service;
 
 import dasturlash.uz.dto.RegionDTO;
 import dasturlash.uz.entity.RegionEntity;
+import dasturlash.uz.enums.AppLanguageEnum;
 import dasturlash.uz.exp.AppBadException;
+import dasturlash.uz.mapper.RegionMapper;
 import dasturlash.uz.repository.RegionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -29,6 +31,7 @@ public class RegionService {
         entity.setNameRu(dto.getNameRu());
         entity.setNameEn(dto.getNameEn());
         entity.setRegionKey(dto.getRegionKey().toLowerCase());
+        entity.setVisible(Boolean.TRUE);
         regionRepository.save(entity);
         dto.setId(entity.getId());
         dto.setCreatedDate(entity.getCreatedDate());
@@ -54,8 +57,8 @@ public class RegionService {
         throw new AppBadException("Region key is not exists: " + dto.getRegionKey());
     }
 
-    public void delete(Integer id){
-      regionRepository.deleteById(id);
+    public Boolean delete(Integer id){
+      return regionRepository.updateVisibleById(id)==1;
     }
 
     public List<RegionDTO> getRegionList(){
@@ -74,6 +77,24 @@ public class RegionService {
         }
         return list;
     }
+
+    public List<RegionDTO> getByLang(AppLanguageEnum lang){
+        Iterable<RegionMapper>  iterator=regionRepository.getByLangNative(lang.name());
+
+        List<RegionDTO> list=new ArrayList<>();
+        for (RegionMapper regionMapper : iterator) {
+            RegionDTO dto=new RegionDTO();
+            dto.setRegionKey(regionMapper.getRegionKey());
+            dto.setId(regionMapper.getId());
+            dto.setName(regionMapper.getName());
+            dto.setOrderNumber(regionMapper.getOrderNumber());
+
+            list.add(dto);
+        }
+        return list;
+    }
+
+
 
 
 }

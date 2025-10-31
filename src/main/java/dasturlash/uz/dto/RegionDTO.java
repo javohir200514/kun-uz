@@ -15,4 +15,5 @@ public class RegionDTO {
     private String nameEn;
     private String regionKey;
     private LocalDateTime createdDate;
+    private String name;
 }

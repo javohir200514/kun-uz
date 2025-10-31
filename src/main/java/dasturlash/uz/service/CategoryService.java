@@ -3,7 +3,9 @@ package dasturlash.uz.service;
 
 import dasturlash.uz.dto.CategoryDTO;
 import dasturlash.uz.entity.CategoryEntity;
+import dasturlash.uz.enums.AppLanguageEnum;
 import dasturlash.uz.exp.AppBadException;
+import dasturlash.uz.mapper.CategoryMapper;
 import dasturlash.uz.repository.CategoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -29,6 +31,7 @@ public class CategoryService {
         entity.setNameUz(dto.getNameUz());
         entity.setNameRu(dto.getNameRu());
         entity.setNameEn(dto.getNameEn());
+        entity.setVisible(Boolean.TRUE);
         entity.setOrderNumber(dto.getOrder_number());
         categoryRepository.save(entity);
         return dto;
@@ -50,8 +53,8 @@ public class CategoryService {
         throw new AppBadException("Region key is not exists: " + dto.getCategoryKey());
     }
 
-    public void delete(Integer id){
-        categoryRepository.deleteById(id);
+    public Boolean delete(Integer id){
+        return categoryRepository.updateVisibleById(id)==1;
     }
 
     public List<CategoryDTO> getRegionList(){
@@ -70,5 +73,19 @@ public class CategoryService {
     }
 
 
+
+    public List<CategoryDTO> getByLang(AppLanguageEnum language){
+        Iterable<CategoryMapper> iterable=categoryRepository.getByLang(language.name());
+
+        List<CategoryDTO> list=new ArrayList<>();
+        for (CategoryMapper categoryMapper : iterable) {
+            CategoryDTO dto=new CategoryDTO();
+            dto.setOrder_number(categoryMapper.getOrderNumber());
+            dto.setCategoryKey(categoryMapper.getCategoryKey());
+            dto.setName(categoryMapper.getName());
+            list.add(dto);
+        }
+        return list;
+    }
 
 }

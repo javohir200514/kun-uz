@@ -1,6 +1,7 @@
 package dasturlash.uz.controller;
 
 import dasturlash.uz.dto.RegionDTO;
+import dasturlash.uz.enums.AppLanguageEnum;
 import dasturlash.uz.service.RegionService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-    @RequestMapping("/api/v1/region")
+@RequestMapping("/api/v1/region")
     public class RegionController {
 
         @Autowired
@@ -26,9 +27,9 @@ import java.util.List;
             return ResponseEntity.ok(regionService.update(dto,id));
         }
         @DeleteMapping("/{id}")
-        public ResponseEntity<Void> getById(@PathVariable("id") Integer id){
-            regionService.delete(id);
-            return ResponseEntity.ok().build();
+        public ResponseEntity<Boolean> getById(@PathVariable("id") Integer id){
+            return ResponseEntity.ok(regionService.delete(id));
+
         }
 
         @GetMapping("")
@@ -36,6 +37,11 @@ import java.util.List;
             return ResponseEntity.ok(regionService.getRegionList());
         }
 
+
+        @GetMapping("/lang")
+        public ResponseEntity<List<RegionDTO>> getByLang(@RequestHeader(name = "Accept-Language",defaultValue = "UZ")AppLanguageEnum language){
+            return ResponseEntity.ok(regionService.getByLang(language));
+        }
     }
 
 

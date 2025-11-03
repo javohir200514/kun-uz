@@ -29,6 +29,12 @@ public class AuthController {
         return ResponseEntity.ok(authService.verificationBySms(dto));
     }
 
+    @GetMapping("/registration/email/verification/{toAccount}")
+    public ResponseEntity<String> verificationByEmail(@PathVariable("toAccount") String toAccount) {
+        return ResponseEntity.ok(authService.verificationByEmail(toAccount));
+    }
+
+
     @PostMapping("/login")
     public ResponseEntity<ProfileDTO> login(@Valid @RequestBody AuthorizationDTO dto) {
         return ResponseEntity.ok(authService.login(dto));

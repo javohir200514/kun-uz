@@ -28,5 +28,6 @@ public class ProfileDTO {
     private List<ProfileRoleEnum> roleList;
     private String verificationToken;
     private LocalDateTime tokenExpireDate;
+    private String jwt;
 
 }

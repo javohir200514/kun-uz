@@ -42,6 +42,8 @@ public class ProfileEntity {
     @Column(name = "created_date")
     private LocalDateTime createdDate;
 
+    @Column(name = "jwt")
+    private String jwt;
 
 //    @OneToMany(mappedBy = "profile")
 //    private List<ProfileRoleEntity> roleList;

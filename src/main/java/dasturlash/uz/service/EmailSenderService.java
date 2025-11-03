@@ -2,6 +2,7 @@
 package dasturlash.uz.service;
 
 
+import dasturlash.uz.util.JwtUtil;
 import dasturlash.uz.util.RandomUtil;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
@@ -11,6 +12,8 @@ import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
+
+import java.util.LinkedList;
 
 @Service
 public class EmailSenderService {
@@ -63,62 +66,29 @@ public class EmailSenderService {
     public void sendRegistrationEmail2(String toAccount, String name) {
         Integer smsCode = RandomUtil.fiveDigit();
 
-        String body = """
-        <html>
-        <head>
-            <style>
-                body {
-                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-                    background-color: #f4f6f8;
-                    padding: 30px;
-                }
-                .container {
-                    background-color: #ffffff;
-                    border-radius: 12px;
-                    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-                    max-width: 480px;
-                    margin: auto;
-                    padding: 25px;
-                    text-align: center;
-                }
-                h2 {
-                    color: #2b2b2b;
-                }
-                p {
-                    color: #555;
-                    font-size: 16px;
-                }
-                .code {
-                    background-color: #007bff;
-                    color: white;
-                    font-size: 24px;
-                    font-weight: bold;
-                    padding: 12px 25px;
-                    border-radius: 8px;
-                    display: inline-block;
-                    margin: 20px 0;
-                    letter-spacing: 3px;
-                }
-                footer {
-                    font-size: 13px;
-                    color: #888;
-                    margin-top: 25px;
-                }
-            </style>
-        </head>
-        <body>
-            <div class="container">
-                <h2>Assalomu alaykum, %s!</h2>
-                <p>Ro‘yxatdan o‘tishni yakunlash uchun quyidagi tasdiqlash kodini kiriting:</p>
-                <div class="code">%s</div>
-                <p>Bu kod 5 daqiqa davomida amal qiladi.</p>
-                <footer>
-                    © 2025 Sizning Loyihangiz. Barcha huquqlar himoyalangan.
-                </footer>
-            </div>
-        </body>
-        </html>
-        """.formatted(name, smsCode);
+        String body = "<!DOCTYPE html>\n" +
+                "<html lang=\"en\">\n" +
+                "<head>\n" +
+                "    <meta charset=\"UTF-8\">\n" +
+                "    <title>Title</title>\n" +
+                "    <style>\n" +
+                "        h1 {\n" +
+                "            text-align: center;\n" +
+                "        }\n" +
+                "        p {\n" +
+                "            color: red;\n" +
+                "        }\n" +
+                "    </style>\n" +
+                "</head>\n" +
+                "<body>\n" +
+                "    <h1>Hello dear %s</h1>\n" +
+                "    <p><a href=\"http://localhost:8080/api/v1/auth/registration/email/verification/%s\">Click here to complete your registration</a></p>\n" +
+                "</body>\n" +
+                "</html>";
+        String token =  JwtUtil.encode(toAccount, new LinkedList<>());
+
+
+        body = String.format(body, name,token);
 
         smsHistoryService.save(toAccount, body, String.valueOf(smsCode));
         sendMimeMessage(toAccount, "Tasdiqlash kodi", body);
